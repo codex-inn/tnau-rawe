@@ -41,7 +41,7 @@ body{background:#fff}.toolbar,header,footer{display:none!important}.page{width:1
 <script>
 const SUPABASE_URL='https://xsibfnyngjmdvspbtnfm.supabase.co';
 const SUPABASE_KEY='sb_publishable__zqWhUWuKQdZQMocfgfB3A_RqDVc95g';
-const HEADERS={apikey:SUPABASE_KEY,Authorization:'Bearer '+SUPABASE_KEY};
+const HEADERS={apikey:SUPABASE_KEY};
 const id=new URLSearchParams(location.search).get('id');
 let currentPdf='';
 function esc(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
