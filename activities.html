@@ -866,13 +866,13 @@ const SUPABASE_URL='https://xsibfnyngjmdvspbtnfm.supabase.co';
 const SUPABASE_KEY='sb_publishable__zqWhUWuKQdZQMocfgfB3A_RqDVc95g';
 const SB_HEADERS={apikey:SUPABASE_KEY};
 function escapePublished(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+let cachedDailyReports=null;
+async function getDailyReportsFallback(){if(cachedDailyReports)return cachedDailyReports;const r=await fetch('daily-activities-data.json',{cache:'no-store'});if(!r.ok)throw new Error('Static report backup unavailable: '+r.status);const data=await r.json();cachedDailyReports=Array.isArray(data.reports)?data.reports:[];return cachedDailyReports;}
 async function renderPublishedReports(){
  const box=document.getElementById('publishedReports');
  box.innerHTML='<div class="empty">Loading shared activity reports...</div>';
  try{
-  const response=await fetch(SUPABASE_URL+'/rest/v1/rawe_activities?activity_type=not.eq.__ATTENDANCE__&select=*&order=activity_date.desc,created_at.desc',{headers:SB_HEADERS});
-  if(!response.ok)throw new Error('Supabase error '+response.status+': '+await response.text());
-  const reports=await response.json();
+  let reports;try{const response=await fetch(SUPABASE_URL+'/rest/v1/rawe_activities?activity_type=not.eq.__ATTENDANCE__&select=*&order=activity_date.desc,created_at.desc',{headers:SB_HEADERS});if(!response.ok)throw new Error('Supabase error '+response.status);reports=await response.json();}catch(apiError){reports=await getDailyReportsFallback();box.innerHTML='<div class="empty">Showing saved report copy while Supabase Free quota is restricted.</div>';}
   if(!reports.length){box.innerHTML='<div class="empty">No Team Leader activity reports published yet.</div>';return}
   box.innerHTML=reports.map(r=>{
    const imgs=(Array.isArray(r.image_urls)?r.image_urls:[]).map(u=>'<img src="'+escapePublished(u)+'" alt="Activity photo">').join('');
