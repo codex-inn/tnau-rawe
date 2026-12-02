@@ -870,15 +870,19 @@ let cachedDailyReports=null;
 async function getDailyReportsFallback(){if(cachedDailyReports)return cachedDailyReports;const r=await fetch('daily-activities-data.json',{cache:'no-store'});if(!r.ok)throw new Error('Static report backup unavailable: '+r.status);const data=await r.json();cachedDailyReports=Array.isArray(data.reports)?data.reports:[];return cachedDailyReports;}
 async function renderPublishedReports(){
  const box=document.getElementById('publishedReports');
- box.innerHTML='<div class="empty">Loading shared activity reports...</div>';
+ box.innerHTML='<div class="empty">Loading Appwrite activity reports...</div>';
  try{
-  let reports;try{const response=await fetch(SUPABASE_URL+'/rest/v1/rawe_activities?activity_type=not.eq.__ATTENDANCE__&select=*&order=activity_date.desc,created_at.desc',{headers:SB_HEADERS});if(!response.ok)throw new Error('Supabase error '+response.status);reports=await response.json();}catch(apiError){reports=await getDailyReportsFallback();box.innerHTML='<div class="empty">Showing saved report copy while Supabase Free quota is restricted.</div>';}
+  const q=encodeURIComponent(JSON.stringify({method:'orderDesc',attribute:'activity_date'}));
+  const response=await fetch('https://cloud.appwrite.io/v1/tablesdb/rawe-daily-activities/tables/activity_reports/rows?queries[]='+q+'&limit=100',{headers:{'X-Appwrite-Project':'6b1047b40017a43beed2'}});
+  if(!response.ok)throw new Error('Appwrite request failed ('+response.status+').');
+  const payload=await response.json();
+  const reports=(payload.rows||[]).map(row=>({...row.data,id:row.data.legacy_id??row.$id,appwrite_id:row.$id}));
   if(!reports.length){box.innerHTML='<div class="empty">No Team Leader activity reports published yet.</div>';return}
   box.innerHTML=reports.map(r=>{
-   const imgs=(Array.isArray(r.image_urls)?r.image_urls:[]).map(u=>'<img src="'+escapePublished(u)+'" alt="Activity photo">').join('');
-   return '<article class="saved-card"><h3>📅 '+escapePublished(r.activity_date)+' · '+escapePublished(r.activity_type||'Activity')+'</h3><p><strong>📍 Location:</strong> '+escapePublished(r.location||'—')+'</p><p><strong>🌱 Crop / Farm:</strong> '+escapePublished(r.crop||'—')+'</p><p>'+escapePublished(r.description||'')+'</p>'+(r.learning?'<p><strong>🎓 Learning / Outcome:</strong> '+escapePublished(r.learning)+'</p>':'')+'<div class="photo-preview">'+imgs+'</div><div class="saved-actions"><button class="small-btn" onclick="openFullReport('+Number(r.id)+')">👁 View Full Report</button>'+(r.pdf_url?'<a class="small-btn pdf-small" target="_blank" rel="noopener" href="'+escapePublished(r.pdf_url)+'">📄 View PDF</a>':'')+'</div></article>';
+   const imgs=(Array.isArray(r.image_urls)?r.image_urls:[]).slice(0,4).map(u=>'<img src="'+escapePublished(u)+'" alt="Activity photo">').join('');
+   return '<article class="saved-card"><h3>📅 '+escapePublished(r.activity_date)+' · '+escapePublished(r.activity_type||'Activity')+'</h3><p><strong>📍 Location:</strong> '+escapePublished(r.location||'—')+'</p><p><strong>🌱 Crop / Farm:</strong> '+escapePublished(r.crop||'—')+'</p><p>'+escapePublished(r.description||'')+'</p>'+(r.learning?'<p><strong>🎓 Learning / Outcome:</strong> '+escapePublished(r.learning)+'</p>':'')+'<div class="photo-preview">'+imgs+'</div><div class="saved-actions"><button class="small-btn" onclick="openFullReport(\''+escapePublished(r.appwrite_id)+'\')">👁 View Full Report</button>'+(r.pdf_url?'<a class="small-btn pdf-small" target="_blank" rel="noopener" href="'+escapePublished(r.pdf_url)+'">📄 View PDF</a>':'')+'</div></article>';
   }).join('');
- }catch(e){box.innerHTML='<div class="empty">Could not load shared reports.<br><small>'+escapePublished(e.message)+'</small></div>'}
+ }catch(e){box.innerHTML='<div class="empty">Could not load Appwrite reports.<br><small>'+escapePublished(e.message)+'</small></div>'}
 }
 function openFullReport(id){window.location.href='report-view.html?id='+encodeURIComponent(id)}
 function openPhoto(src){window.open(src,'_blank','noopener,noreferrer')}
