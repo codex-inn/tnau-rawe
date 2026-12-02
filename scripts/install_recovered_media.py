@@ -54,19 +54,11 @@ def main() -> None:
     if not isinstance(reports, list):
         fail("daily-activities-data.json has no reports array.")
 
-    copied = 0
-    mapped_reports = 0
-    mapped_dates = set()
-    for row in reports:
-        date = row.get("activity_date")
-        source_names = date_map.get(date)
-        if not source_names:
-            # Keep the historic URLs as backup metadata, but avoid rendering
-            # blocked Supabase URLs as broken images in the public site.
-            row.setdefault("supabase_original_image_urls", row.get("image_urls", []))
-            row["image_urls"] = []
-            continue
-
+    # Validate every date's files before modifying report records.
+    urls_by_date = {}
+    for date, source_names in date_map.items():
+        if not isinstance(source_names, list) or not source_names:
+            fail(f"Invalid or empty photo list for {date}.")
         local_urls = []
         for index, _source_name in enumerate(source_names, start=1):
             rel = Path("media") / "activities" / date / f"{index:02d}.webp"
@@ -74,13 +66,50 @@ def main() -> None:
             if not staged.is_file() or staged.stat().st_size == 0:
                 fail(f"Missing or empty media file: {rel.as_posix()}")
             local_urls.append(f"{PAGES_BASE}/{rel.as_posix()}")
-        row.setdefault("supabase_original_image_urls", row.get("image_urls", []))
-        row["image_urls"] = local_urls
-        row["local_media_source"] = "User-provided Paiyur WhatsApp export"
-        copied += len(local_urls)
-        mapped_reports += 1
-        mapped_dates.add(date)
+        urls_by_date[date] = local_urls
 
+    # Preserve older reports and their already-installed GitHub images.
+    # Only dates explicitly present in this ZIP are updated.
+    for row in reports:
+        date = row.get("activity_date")
+        if date in urls_by_date:
+            original = row.get("image_urls") or []
+            if any(isinstance(u, str) and "xsibfnyngjmdvspbtnfm.supabase.co" in u for u in original):
+                row.setdefault("supabase_original_image_urls", original)
+            row["image_urls"] = urls_by_date[date]
+            row["local_media_source"] = "User-provided Paiyur WhatsApp export"
+
+    # Append or refresh the six report entries supplied with this ZIP.
+    new_reports = manifest.get("new_reports", [])
+    if not isinstance(new_reports, list):
+        fail("new_reports must be a list in the media manifest.")
+    existing_by_date = {row.get("activity_date"): row for row in reports}
+    added = 0
+    for incoming in new_reports:
+        if not isinstance(incoming, dict):
+            fail("Every new report entry must be an object.")
+        date = incoming.get("activity_date")
+        if date not in urls_by_date:
+            fail(f"New report {date} has no matching photo list.")
+        row = dict(incoming)
+        row["image_urls"] = urls_by_date[date]
+        row["local_media_source"] = "User-provided Paiyur WhatsApp export"
+        existing = existing_by_date.get(date)
+        if existing is not None:
+            # Preserve the original identifier if this date was already entered.
+            keep_id = existing.get("id")
+            existing.update(row)
+            if keep_id is not None:
+                existing["id"] = keep_id
+        else:
+            reports.append(row)
+            existing_by_date[date] = row
+            added += 1
+
+    # Keep the public archive newest-first, matching the existing page layout.
+    reports.sort(key=lambda row: str(row.get("activity_date") or ""), reverse=True)
+
+    # Copy validated media into the website's published media directory.
     # Preserve original per-report signatures; the uploaded WhatsApp archive
     # does not provide validated signature image files.
 
@@ -95,11 +124,20 @@ def main() -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copy2(item, target)
 
+    local_report_rows = [
+        row for row in reports
+        if any(isinstance(url, str) and url.startswith(PAGES_BASE + "/media/") for url in (row.get("image_urls") or []))
+    ]
+    total_local_images = sum(
+        1 for row in reports for url in (row.get("image_urls") or [])
+        if isinstance(url, str) and url.startswith(PAGES_BASE + "/media/")
+    )
     payload["media_migration"] = {
         "status": "completed_from_user_provided_whatsapp_export",
         "reports_total": len(reports),
-        "reports_with_local_images": mapped_reports,
-        "images_installed": copied,
+        "reports_with_local_images": len(local_report_rows),
+        "images_installed": total_local_images,
+        "reports_added_this_batch": added,
         "reports_without_recovered_images": [
             row.get("activity_date") for row in reports
             if not row.get("image_urls")
