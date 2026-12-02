@@ -73,7 +73,21 @@ async function load(){
   const sign=x.tl_signature_url?'<img class="signature" src="'+esc(x.tl_signature_url)+'" alt="Team Leader Signature">':'<p>TL signature not attached.</p>';
   const pdfHtml=currentPdf?'<div class="pdfbox"><iframe src="'+esc(currentPdf)+'" title="PDF report"></iframe></div>':'<p>No PDF report attached.</p>';
   document.getElementById('content').innerHTML='<article class="sheet"><div class="title"><h2>🌾 Daily RAWE Activity Report</h2><p>Team Paiyur · TNAU RAWE Programme 2026</p></div><div class="info"><div class="box"><h3>📅 Date</h3><p>'+esc(x.activity_date)+'</p></div><div class="box"><h3>🌾 Activity Type</h3><p>'+esc(x.activity_type||'Activity')+'</p></div><div class="box"><h3>📍 Location / Village</h3><p>'+esc(x.location||'—')+'</p></div><div class="box"><h3>🌱 Crop / Farm</h3><p>'+esc(x.crop||'—')+'</p></div></div><div class="box"><h3>📝 Activity Description</h3><p>'+esc(x.description||'—')+'</p></div><div class="box"><h3>🎓 Learning / Outcome</h3><p>'+esc(x.learning||'—')+'</p></div><div class="box"><h3>📸 Activity Photos</h3><div class="photos">'+photoHtml+'</div></div><div class="box"><h3>📄 PDF Report</h3>'+pdfHtml+'</div><div class="box"><h3>✍️ Team Leader Approval</h3>'+sign+'<p><strong>Team Leader · Team Paiyur</strong></p></div></article>';
- }catch(e){document.getElementById('content').innerHTML='<div class="error">Could not load this report from Appwrite.<br><br>'+esc(e.message)+'</div>'}
+ }catch(e){
+  try{
+   const saved=await getDailyReportsFallback();
+   const wanted=id.replace(/^legacy-/,'');
+   const x=saved.find(item=>String(item.id)===wanted);
+   if(!x)throw e;
+   currentPdf=x.pdf_url||'';
+   if(currentPdf){document.getElementById('pdfView').style.display='inline-flex';document.getElementById('pdfDownload').style.display='inline-flex'}
+   const photos=Array.isArray(x.image_urls)?x.image_urls:[];
+   const photoHtml=photos.length?photos.map(u=>'<img src="'+esc(u)+'" alt="Activity photo" onclick="openPhoto(this.src)">').join(''):'<p>No activity photos attached.</p>';
+   const sign=x.tl_signature_url?'<img class="signature" src="'+esc(x.tl_signature_url)+'" alt="Team Leader Signature">':'<p>TL signature not attached.</p>';
+   const pdfHtml=currentPdf?'<div class="pdfbox"><iframe src="'+esc(currentPdf)+'" title="PDF report"></iframe></div>':'<p>No PDF report attached.</p>';
+   document.getElementById('content').innerHTML='<article class="sheet"><div class="title"><h2>🌾 Daily RAWE Activity Report</h2><p>Team Paiyur · TNAU RAWE Programme 2026</p></div><div class="info"><div class="box"><h3>📅 Date</h3><p>'+esc(x.activity_date)+'</p></div><div class="box"><h3>🌾 Activity Type</h3><p>'+esc(x.activity_type||'Activity')+'</p></div><div class="box"><h3>📍 Location / Village</h3><p>'+esc(x.location||'—')+'</p></div><div class="box"><h3>🌱 Crop / Farm</h3><p>'+esc(x.crop||'—')+'</p></div></div><div class="box"><h3>📝 Activity Description</h3><p>'+esc(x.description||'—')+'</p></div><div class="box"><h3>🎓 Learning / Outcome</h3><p>'+esc(x.learning||'—')+'</p></div><div class="box"><h3>📸 Activity Photos</h3><div class="photos">'+photoHtml+'</div></div><div class="box"><h3>📄 PDF Report</h3>'+pdfHtml+'</div><div class="box"><h3>✍️ Team Leader Approval</h3>'+sign+'<p><strong>Team Leader · Team Paiyur</strong></p></div></article>';
+  }catch(fallbackError){document.getElementById('content').innerHTML='<div class="error">Could not load this report.<br><br>'+esc(fallbackError.message||e.message)+'</div>'}
+ }
 }
 load();
 </script>
