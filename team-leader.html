@@ -17,23 +17,66 @@
 <script>
 const SUPABASE_URL='https://xsibfnyngjmdvspbtnfm.supabase.co';
 const SUPABASE_KEY='sb_publishable__zqWhUWuKQdZQMocfgfB3A_RqDVc95g';
+const ATTENDANCE_ARCHIVE_URL='./attendance-data.json';
 const USER='admin',PASS='2023TL',BUCKET='activity-reports';
 const headers={apikey:SUPABASE_KEY};
 const ATT_STUDENTS=["Dinesh M","Gokul Raj R","GokulaBalaji R","GopiBalaji M","Gowsikan P","Jana P","Jayasurya J","Joshan P","Jothishkumar K","Kishor S","Kowshik S","Akshaya K","Swapanjit Behera"];
 const $=id=>document.getElementById(id);
 let attState={};
+let attendanceLiveAvailable=false;
 
 function login(){const username=$('u').value.trim();const password=$('p').value.trim();if(username===USER&&password===PASS){try{sessionStorage.setItem('raweLeader','1')}catch(e){}show()}else $('lm').innerHTML='<div class="msg err">Invalid username or password. Use the authorized Team Leader credentials.</div>'}
 function logout(){sessionStorage.removeItem('raweLeader');location.reload()}
-function show(){$('login').classList.add('hidden');$('portal').classList.remove('hidden');$('date').value=new Date().toISOString().slice(0,10);$('attDate').value=new Date().toISOString().slice(0,10);renderAtt();renderReports()}
+function show(){$('login').classList.add('hidden');$('portal').classList.remove('hidden');$('date').value=new Date().toISOString().slice(0,10);$('attDate').value=new Date().toISOString().slice(0,10);renderAtt();loadAtt();renderReports()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
 
 function renderAtt(){$('attList').innerHTML=ATT_STUDENTS.map((n,i)=>{const v=attState[n]||'';return '<div class="att-row"><span class="att-name">'+String(i+1).padStart(2,'0')+'. '+esc(n)+'</span><div class="att-buttons"><button class="att-btn ap '+(v==='Present'?'on':'')+'" onclick="setAtt('+i+',\'Present\')">🟢 Present</button><button class="att-btn aa '+(v==='Absent'?'on':'')+'" onclick="setAtt('+i+',\'Absent\')">🔴 Absent</button></div></div>'}).join('')}
 function setAtt(i,v){attState[ATT_STUDENTS[i]]=v;renderAtt()}
 function allAtt(v){ATT_STUDENTS.forEach(n=>attState[n]=v);renderAtt()}
-async function loadAtt(){const d=$('attDate').value;attState={};$('saveAttBtn').disabled=false;$('attMsg').innerHTML='<div class="msg">Loading attendance...</div>';try{const r=await fetch(SUPABASE_URL+'/rest/v1/rawe_attendance?attendance_date=eq.'+encodeURIComponent(d)+'&select=*&order=created_at.desc&limit=1',{headers});if(!r.ok)throw new Error(await r.text());const rows=await r.json();if(rows[0]){const data=Array.isArray(rows[0].students)?rows[0].students:[];data.forEach(x=>attState[x.name]=x.status);$('saveAttBtn').disabled=true;$('attMsg').innerHTML='<div class="msg ok">Attendance already submitted for this date and is locked.</div>'}else $('attMsg').innerHTML='<div class="msg ok">Date is open for attendance.</div>';renderAtt()}catch(e){$('attMsg').innerHTML='<div class="msg err">Could not load attendance: '+esc(e.message)+'</div>';renderAtt()}}
+async function loadAtt(){
+ const d=$('attDate').value;
+ if(!d)return;
+ attState={};
+ attendanceLiveAvailable=false;
+ $('saveAttBtn').disabled=true;
+ $('attMsg').innerHTML='<div class="msg">Checking attendance...</div>';
+ try{
+  const r=await fetch(SUPABASE_URL+'/rest/v1/rawe_attendance?attendance_date=eq.'+encodeURIComponent(d)+'&select=*&order=created_at.desc&limit=1',{headers});
+  const body=await r.text();
+  if(!r.ok)throw new Error(body||('HTTP '+r.status));
+  const rows=body?JSON.parse(body):[];
+  attendanceLiveAvailable=true;
+  if(rows[0]){
+   const data=Array.isArray(rows[0].students)?rows[0].students:[];
+   data.forEach(x=>attState[x.name]=x.status);
+   $('saveAttBtn').disabled=true;
+   $('attMsg').innerHTML='<div class="msg ok">Attendance already submitted for this date and is locked.</div>';
+  }else{
+   $('saveAttBtn').disabled=false;
+   $('attMsg').innerHTML='<div class="msg ok">No attendance submitted for this date. Live attendance service is available.</div>';
+  }
+  renderAtt();
+ }catch(liveError){
+  try{
+   const ar=await fetch(ATTENDANCE_ARCHIVE_URL,{cache:'no-store'});
+   if(!ar.ok)throw new Error('Archive HTTP '+ar.status);
+   const archive=await ar.json();
+   const rec=(archive.records||[]).find(x=>x.attendance_date===d);
+   if(rec){
+    (Array.isArray(rec.students)?rec.students:[]).forEach(x=>attState[x.name]=x.status);
+    $('attMsg').innerHTML='<div class="msg" style="background:#fff7e6;color:#7a4b00">Live Supabase is quota-restricted. Showing archived attendance for '+esc(d)+'. This copy is read-only; saving is disabled until live service returns.</div>';
+   }else{
+    $('attMsg').innerHTML='<div class="msg err">Live Supabase is quota-restricted and no archived attendance exists for '+esc(d)+'. Do not enter or submit a replacement while the service is unavailable.</div>';
+   }
+  }catch(archiveError){
+   $('attMsg').innerHTML='<div class="msg err">Live attendance is unavailable and the archived attendance could not be loaded: '+esc(archiveError.message)+'</div>';
+  }
+  $('saveAttBtn').disabled=true;
+  renderAtt();
+ }
+}
 
-async function saveAtt(){const d=$('attDate').value;if(!d||ATT_STUDENTS.some(n=>!attState[n])){alert('Mark Present or Absent for all 13 students.');return}const btn=$('saveAttBtn');btn.disabled=true;$('attMsg').innerHTML='<div class="msg">Saving and locking...</div>';try{const payload={attendance_date:d,location:'Team Paiyur',students:ATT_STUDENTS.map(n=>({name:n,status:attState[n]}))};const r=await fetch(SUPABASE_URL+'/rest/v1/rawe_attendance',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(await r.text());$('attMsg').innerHTML='<div class="msg ok">✅ Attendance saved and locked. Students can now view it.</div>'}catch(e){btn.disabled=false;$('attMsg').innerHTML='<div class="msg err">Could not save attendance: '+esc(e.message)+'</div>'}}
+async function saveAtt(){if(!attendanceLiveAvailable){$('attMsg').innerHTML='<div class="msg err">Attendance saving is disabled because live Supabase service is quota-restricted. Please try after service is restored.</div>';return}const d=$('attDate').value;if(!d||ATT_STUDENTS.some(n=>!attState[n])){alert('Mark Present or Absent for all 13 students.');return}const btn=$('saveAttBtn');btn.disabled=true;$('attMsg').innerHTML='<div class="msg">Saving and locking...</div>';try{const payload={attendance_date:d,location:'Team Paiyur',students:ATT_STUDENTS.map(n=>({name:n,status:attState[n]}))};const r=await fetch(SUPABASE_URL+'/rest/v1/rawe_attendance',{method:'POST',headers:{...headers,'Content-Type':'application/json','Prefer':'return=representation'},body:JSON.stringify(payload)});if(!r.ok)throw new Error(await r.text());$('attMsg').innerHTML='<div class="msg ok">✅ Attendance saved and locked. Students can now view it.</div>'}catch(e){btn.disabled=false;$('attMsg').innerHTML='<div class="msg err">Could not save attendance: '+esc(e.message)+'</div>'}}
 
 function preview(){$('pv').innerHTML='';[...$('imgs').files].forEach(f=>{const r=new FileReader();r.onload=e=>$('pv').innerHTML+='<img src="'+e.target.result+'">';r.readAsDataURL(f)})}
 async function upload(file,folder){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=folder+'/'+Date.now()+'_'+Math.random().toString(36).slice(2)+'_'+safe;const r=await fetch(SUPABASE_URL+'/storage/v1/object/'+BUCKET+'/'+path,{method:'POST',headers:{...headers,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!r.ok)throw new Error(await r.text());return SUPABASE_URL+'/storage/v1/object/public/'+BUCKET+'/'+path}
