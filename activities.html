@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Daily Activities | TNAU RAWE PAIYUR</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
+
+
+<style>
+
+/* ================= RESET ================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+
+    font-family:
+    Arial,
+    Helvetica,
+    sans-serif;
+
+    color:#17301f;
+
+    min-height:100vh;
+
+    background:
+    linear-gradient(
+        rgba(255,255,255,.76),
+        rgba(255,255,255,.76)
+    ),
+    url("vvnr-campus.jpg");
+
+    background-size:cover;
+    background-position:center;
+    background-attachment:fixed;
+
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+
+    background:
+    linear-gradient(
+        rgba(0,70,32,.96),
+        rgba(0,95,45,.94)
+    );
+
+    color:white;
+
+    text-align:center;
+
+    padding:28px 15px;
+
+}
+
+header h1{
+
+    font-size:
+    clamp(25px,4vw,40px);
+
+    font-weight:800;
+
+    margin-bottom:7px;
+
+}
+
+header p{
+
+    color:#dcefd7;
+
+    font-size:15px;
+
+    margin:3px;
+
+}
+
+
+/* ================= NAVIGATION ================= */
+
+nav{
+
+    background:#063f20;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    flex-wrap:wrap;
+
+    padding:10px;
+
+}
+
+nav a{
+
+    color:white;
+
+    text-decoration:none;
+
+    font-size:14px;
+
+    font-weight:bold;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    margin:2px 4px;
+
+}
+
+nav a:hover{
+
+    background:#247b3d;
+
+}
+
+
+/* ================= CONTAINER ================= */
+
+.container{
+
+    width:94%;
+
+    max-width:1100px;
+
+    margin:35px auto;
+
+}
+
+
+/* ================= TITLE ================= */
+
+.page-title{
+
+    text-align:center;
+
+    margin-bottom:25px;
+
+}
+
+.page-title h2{
+
+    color:#075128;
+
+    font-size:
+    clamp(28px,4vw,42px);
+
+}
+
+.page-title p{
+
+    color:#59675e;
+
+    margin-top:5px;
+
+}
+
+
+/* ================= PERIOD ================= */
+
+.period{
+
+    background:#e8f5eb;
+
+    border:1px solid #b9dabc;
+
+    color:#075128;
+
+    padding:14px;
+
+    text-align:center;
+
+    border-radius:10px;
+
+    font-weight:bold;
+
+    margin-bottom:20px;
+
+}
+
+
+/* ================= CARD ================= */
+
+.form-card{
+
+    background:
+    rgba(255,255,255,.97);
+
+    padding:25px;
+
+    border-radius:14px;
+
+    box-shadow:
+    0 4px 17px rgba(0,0,0,.14);
+
+}
+
+
+/* ================= FORM ================= */
+
+.form-grid{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:18px;
+
+}
+
+.form-group{
+
+    display:flex;
+
+    flex-direction:column;
+
+}
+
+.form-group.full{
+
+    grid-column:1/-1;
+
+}
+
+.form-group label{
+
+    color:#075128;
+
+    font-weight:bold;
+
+    margin-bottom:7px;
+
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea{
+
+    width:100%;
+
+    padding:11px;
+
+    border:1px solid #bcc8bf;
+
+    border-radius:7px;
+
+    font-family:Arial;
+
+    font-size:14px;
+
+    background:white;
+
+}
+
+.form-group textarea{
+
+    min-height:120px;
+
+    resize:vertical;
+
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{
+
+    outline:none;
+
+    border-color:#16753a;
+
+    box-shadow:
+    0 0 0 2px
+    rgba(22,117,58,.12);
+
+}
+
+
+/* ================= PHOTO ================= */
+
+.photo-box{
+
+    border:
+    2px dashed #a9c7ae;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    text-align:center;
+
+    background:#f7fbf7;
+
+}
+
+.photo-box input{
+
+    margin-top:10px;
+
+}
+
+.photo-preview{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(4,1fr);
+
+    gap:10px;
+
+    margin-top:15px;
+
+}
+
+.photo-preview img{
+
+    width:100%;
+
+    height:120px;
+
+    object-fit:cover;
+
+    border-radius:8px;
+
+    border:1px solid #c9d8cc;
+
+}
+
+
+/* ================= BUTTONS ================= */
+
+.buttons{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:10px;
+
+    margin-top:22px;
+
+}
+
+.btn{
+
+    border:0;
+
+    padding:12px 18px;
+
+    border-radius:7px;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    font-size:14px;
+
+}
+
+.save{
+    background:#075128;
+}
+
+.clear{
+    background:#777;
+}
+
+.pdf{
+    background:#b3261e;
+}
+
+.excel{
+    background:#176b3a;
+}
+
+.btn:hover{
+    opacity:.88;
+}
+
+.btn:disabled{
+
+    opacity:.45;
+
+    cursor:not-allowed;
+
+}
+
+
+/* ================= STATUS ================= */
+
+.status{
+
+    display:none;
+
+    margin-top:18px;
+
+    padding:13px;
+
+    border-radius:8px;
+
+    text-align:center;
+
+    font-weight:bold;
+
+}
+
+.status.show{
+    display:block;
+}
+
+.status.success{
+
+    background:#e3f5e8;
+
+    color:#176b35;
+
+}
+
+.status.locked{
+
+    background:#f8e1e1;
+
+    color:#a51d1d;
+
+}
+
+.status.warning{
+
+    background:#fff2d8;
+
+    color:#8a5a00;
+
+}
+
+
+/* ================= SAVED ACTIVITIES ================= */
+
+.saved-section{
+
+    margin-top:30px;
+
+}
+
+.section-title{
+
+    text-align:center;
+
+    color:#075128;
+
+    font-size:28px;
+
+    margin-bottom:18px;
+
+}
+
+.saved-list{
+
+    display:grid;
+
+    grid-template-columns:
+    repeat(2,1fr);
+
+    gap:15px;
+
+}
+
+.saved-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:11px;
+
+    box-shadow:
+    0 3px 13px rgba(0,0,0,.12);
+
+    border-left:
+    5px solid #16753a;
+
+}
+
+.saved-card h3{
+
+    color:#075128;
+
+    margin-bottom:8px;
+
+}
+
+.saved-card p{
+
+    font-size:14px;
+
+    margin:5px 0;
+
+    color:#4f5d53;
+
+}
+
+.saved-card strong{
+
+    color:#173f24;
+
+}
+
+.saved-actions{
+
+    display:flex;
+
+    gap:7px;
+
+    flex-wrap:wrap;
+
+    margin-top:13px;
+
+}
+
+.small-btn{
+
+    border:0;
+
+    padding:8px 12px;
+
+    border-radius:6px;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    font-size:12px;
+
+}
+
+.view-btn{
+    background:#176b3a;
+}
+
+.pdf-small{
+    background:#b3261e;
+}
+
+.empty{
+
+    background:white;
+
+    padding:30px;
+
+    text-align:center;
+
+    border-radius:11px;
+
+    color:#667269;
+
+}
+
+
+/* ================= EXPORT ================= */
+
+.export-section{
+
+    margin-top:30px;
+
+}
+
+.export-note{
+
+    text-align:center;
+
+    color:#5c685f;
+
+    font-size:13px;
+
+    margin-top:10px;
+
+}
+
+
+/* ================= BACK ================= */
+
+.back{
+
+    display:block;
+
+    width:max-content;
+
+    margin:35px auto;
+
+    padding:11px 22px;
+
+    background:#16753a;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:7px;
+
+    font-weight:bold;
+
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+
+    background:#063f20;
+
+    color:white;
+
+    text-align:center;
+
+    padding:30px 15px;
+
+    margin-top:50px;
+
+}
+
+.footer-title{
+
+    color:#c9e6b9;
+
+    font-size:23px;
+
+    font-weight:bold;
+
+}
+
+.footer-text{
+
+    color:#d6edc9;
+
+    margin-top:5px;
+
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:750px){
+
+    .form-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .form-group.full{
+
+        grid-column:auto;
+
+    }
+
+    .saved-list{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .photo-preview{
+
+        grid-template-columns:
+        repeat(2,1fr);
+
+    }
+
+}
+
+@media(max-width:500px){
+
+    nav a{
+
+        font-size:12px;
+
+        padding:7px 8px;
+
+    }
+
+    .container{
+
+        width:96%;
+
+    }
+
+    .form-card{
+
+        padding:18px;
+
+    }
+
+    .photo-preview img{
+
+        height:100px;
+
+    }
+
+    .btn{
+
+        width:100%;
+
+    }
+
+    .buttons{
+
+        flex-direction:column;
+
+    }
+
+}
+
+</style>
+
+<style>
+.reports-view{max-width:950px;margin:25px auto}.report-banner{background:#fff;border-radius:14px;padding:22px;text-align:center;box-shadow:0 5px 18px rgba(0,0,0,.10);border-top:4px solid #c59a22}.report-banner h2{color:#075128;margin:0 0 7px}.report-banner p{color:#68746d;margin:0}.view-note{max-width:950px;margin:18px auto;padding:15px 18px;background:#edf7ef;border:1px solid #c8e1cd;border-radius:10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:#31583b}.view-note strong{color:#075128}.view-note a{margin-left:auto;color:#075128;font-weight:800;text-decoration:none}.saved-list{margin-top:18px}.saved-card{background:#fff;border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 5px 18px rgba(0,0,0,.10);border-left:4px solid #0b7a35}.saved-card h3{color:#075128;margin:0 0 9px}.saved-card p{color:#46554b;line-height:1.6}.photo-preview{display:flex;gap:9px;flex-wrap:wrap;margin:12px 0}.photo-preview img{width:110px;height:82px;object-fit:cover;border-radius:8px}.saved-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.small-btn{display:inline-block;border:0;border-radius:8px;padding:9px 13px;background:#e9f4ec;color:#145c2d;text-decoration:none;font-weight:800;cursor:pointer}.pdf-small{background:#075128;color:#fff}.photo-preview img{width:150px;height:105px;object-fit:cover;cursor:pointer;transition:.2s}.photo-preview img:hover{transform:scale(1.03)}.report-modal{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:9999;display:none;overflow:auto;padding:20px}.report-modal.show{display:block}.report-sheet{max-width:900px;margin:20px auto;background:#f5f9f5;border-radius:16px;padding:22px;position:relative}.report-close{position:absolute;right:14px;top:12px;border:0;border-radius:50%;width:38px;height:38px;background:#075128;color:#fff;font-size:20px;cursor:pointer}.report-sheet h2{color:#075128;margin:0 45px 15px 0}.detail-box{background:#fff;border-radius:12px;padding:16px;margin:12px 0;box-shadow:0 3px 12px #0001}.detail-box h3{color:#075128;margin-bottom:8px}.detail-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}.detail-photos img{width:100%;height:180px;object-fit:cover;border-radius:10px;cursor:pointer}.tl-sign{max-width:180px;max-height:85px;object-fit:contain;border-bottom:1px solid #888;padding-bottom:8px}@media(max-width:600px){.photo-preview img{width:105px;height:75px}.report-sheet{padding:15px}.detail-photos{grid-template-columns:1fr 1fr}.detail-photos img{height:130px}}.empty{padding:25px;text-align:center;background:#fff;border-radius:12px;color:#69766d;box-shadow:0 4px 15px rgba(0,0,0,.08)}@media(max-width:650px){.reports-view{margin:20px 12px}.view-note{margin:15px 12px}.view-note a{margin-left:0}.saved-card{padding:15px}.photo-preview img{width:85px;height:65px}}
+</style></head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <h1>
+        🌾 Daily RAWE Activities
+    </h1>
+
+    <p>
+        TNAU RAWE PROGRAMME 2026
+        (2023 Batch AC&amp;RI VVNR)
+    </p>
+
+    <p>
+        TEAM : PAIYUR
+    </p>
+
+</header>
+
+
+<!-- ================= NAV ================= -->
+
+<nav>
+
+    <a href="index.html">
+        🏠 Home
+    </a>
+
+    <a href="students.html">
+        👨‍🎓 Students
+    </a>
+
+    <a href="village.html">
+        📍 Village Profile
+    </a>
+
+    <a href="activities.html">
+        🌾 Daily Activities
+    </a>
+
+    <a href="team-leader.html">
+        👨‍🌾 Team Leader
+    </a>
+
+    <a href="attendance.html">
+        📋 Attendance
+    </a>
+
+</nav>
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="container">
+
+
+<div class="page-title">
+
+    <h2>
+        Daily Activities
+    </h2>
+
+    <p>
+        Record the day-to-day RAWE field experience
+        of the Paiyur Team.
+    </p>
+
+</div>
+
+
+<div class="period">
+
+    📅 Activity Period :
+    <strong>02 October 2026</strong>
+    →
+    <strong>15 December 2026</strong>
+
+</div>
+
+
+<!-- ================= VIEW-ONLY REPORTS ================= -->
+<section class="reports-view">
+<div class="report-banner">
+<h2>📢 Published Activity Reports</h2>
+<p>Team Leader publishes the reports. Students and team members can view the shared reports here.</p>
+</div>
+<div id="publishedReports" class="saved-list"></div>
+</section>
+
+<div id="reportModal" class="report-modal" onclick="if(event.target===this)closeReport()"></div>\n<section class="view-note">
+<strong>👁 View Only</strong>
+<span>Activity details cannot be edited from this page. To publish or manage reports, use the Team Leader Portal.</span>
+<a href="team-leader.html">👨‍🌾 Open Team Leader Portal →</a>
+</section>
+
+<a href="index.html" class="back">← Back to Home</a>
+
+<footer>
+
+    <div class="footer-title">
+        TEAM : PAIYUR
+    </div>
+
+    <div class="footer-text">
+        TNAU RAWE Programme 2026
+    </div>
+
+    <div class="footer-text">
+        AC&amp;RI VVNR · Tiruvannamalai District
+    </div>
+
+</footer>
+
+
+<script>
+const SUPABASE_URL='https://xsibfnyngjmdvspbtnfm.supabase.co';
+const SUPABASE_KEY='sb_publishable__zqWhUWuKQdZQMocfgfB3A_RqDVc95g';
+const SB_HEADERS={apikey:SUPABASE_KEY};
+function escapePublished(v){return String(v??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
+let cachedDailyReports=null;
+async function getDailyReportsFallback(){if(cachedDailyReports)return cachedDailyReports;const r=await fetch('daily-activities-data.json',{cache:'no-store'});if(!r.ok)throw new Error('Static report backup unavailable: '+r.status);const data=await r.json();cachedDailyReports=Array.isArray(data.reports)?data.reports:[];return cachedDailyReports;}
+async function renderPublishedReports(){
+ const box=document.getElementById('publishedReports');
+ box.innerHTML='<div class="empty">Loading Appwrite activity reports...</div>';
+ try{
+  const q=encodeURIComponent(JSON.stringify({method:'orderDesc',attribute:'activity_date'}));
+  const response=await fetch('https://cloud.appwrite.io/v1/tablesdb/rawe-daily-activities/tables/activity_reports/rows?queries[]='+q+'&limit=100',{headers:{'X-Appwrite-Project':'6b1047b40017a43beed2'}});
+  if(!response.ok)throw new Error('Appwrite request failed ('+response.status+').');
+  const payload=await response.json();
+  const reports=(payload.rows||[]).map(row=>({...row.data,id:row.data.legacy_id??row.$id,appwrite_id:row.$id}));
+  if(!reports.length){box.innerHTML='<div class="empty">No Team Leader activity reports published yet.</div>';return}
+  box.innerHTML=reports.map(r=>{
+   const imgs=(Array.isArray(r.image_urls)?r.image_urls:[]).slice(0,4).map(u=>'<img src="'+escapePublished(u)+'" alt="Activity photo">').join('');
+   return '<article class="saved-card"><h3>📅 '+escapePublished(r.activity_date)+' · '+escapePublished(r.activity_type||'Activity')+'</h3><p><strong>📍 Location:</strong> '+escapePublished(r.location||'—')+'</p><p><strong>🌱 Crop / Farm:</strong> '+escapePublished(r.crop||'—')+'</p><p>'+escapePublished(r.description||'')+'</p>'+(r.learning?'<p><strong>🎓 Learning / Outcome:</strong> '+escapePublished(r.learning)+'</p>':'')+'<div class="photo-preview">'+imgs+'</div><div class="saved-actions"><button class="small-btn" onclick="openFullReport(\''+escapePublished(r.appwrite_id)+'\')">👁 View Full Report</button>'+(r.pdf_url?'<a class="small-btn pdf-small" target="_blank" rel="noopener" href="'+escapePublished(r.pdf_url)+'">📄 View PDF</a>':'')+'</div></article>';
+  }).join('');
+ }catch(e){try{await renderStaticReportList(box)}catch(fallbackError){box.innerHTML='<div class="empty">Could not load saved reports.<br><small>'+escapePublished(fallbackError.message||e.message)+'</small></div>'}}
+}
+
+async function renderStaticReportList(box){
+ const saved=await getDailyReportsFallback();
+ if(!saved.length)throw new Error('No saved reports are available.');
+ box.innerHTML=saved.map(r=>{
+  const imgs=(Array.isArray(r.image_urls)?r.image_urls:[]).slice(0,4).map(u=>'<img src="'+escapePublished(u)+'" alt="Activity photo">').join('');
+  const viewUrl='report-view.html?id=legacy-'+encodeURIComponent(r.id);
+  return '<article class="saved-card"><h3>📅 '+escapePublished(r.activity_date)+' · '+escapePublished(r.activity_type||'Activity')+'</h3><p><strong>📍 Location:</strong> '+escapePublished(r.location||'—')+'</p><p><strong>🌱 Crop / Farm:</strong> '+escapePublished(r.crop||'—')+'</p><p>'+escapePublished(r.description||'')+'</p>'+(r.learning?'<p><strong>🎓 Learning / Outcome:</strong> '+escapePublished(r.learning)+'</p>':'')+'<div class="photo-preview">'+imgs+'</div><div class="saved-actions"><a class="small-btn" href="'+viewUrl+'">👁 View Full Report</a>'+(r.pdf_url?'<a class="small-btn pdf-small" target="_blank" rel="noopener" href="'+escapePublished(r.pdf_url)+'">📄 View PDF</a>':'')+'</div></article>';
+ }).join('');
+}
+function openFullReport(id){window.location.href='report-view.html?id='+encodeURIComponent(id)}
+function openPhoto(src){window.open(src,'_blank','noopener,noreferrer')}
+async function viewPublishedReport(id){
+ try{
+  const response=await fetch(SUPABASE_URL+'/rest/v1/rawe_activities?id=eq.'+encodeURIComponent(id)+'&select=*',{headers:SB_HEADERS});
+  if(!response.ok)throw new Error(await response.text());
+  const rows=await response.json(),r=rows[0];if(!r)return;
+  const photos=(Array.isArray(r.image_urls)?r.image_urls:[]).map(u=>'<img src="'+escapePublished(u)+'" alt="Activity photo" onclick="openPhoto(this.src)">').join('');
+  const pdf=r.pdf_url?'<div class="saved-actions"><a class="small-btn pdf-small" target="_blank" rel="noopener" href="'+escapePublished(r.pdf_url)+'">📄 View PDF</a><a class="small-btn pdf-small" download target="_blank" rel="noopener" href="'+escapePublished(r.pdf_url)+'">⬇️ Download PDF</a></div>':'<p class="muted">No PDF attached.</p>';
+  const sign=r.tl_signature_url?'<img class="tl-sign" src="'+escapePublished(r.tl_signature_url)+'" alt="Team Leader Signature">':'<div class="muted">TL signature not attached.</div>';
+  const modal=document.getElementById('reportModal');modal.innerHTML='<div class="report-sheet"><button class="report-close" onclick="closeReport()">×</button><h2>🌾 Full Daily Activity Report</h2><div class="detail-box"><p><strong>📅 Date:</strong> '+escapePublished(r.activity_date)+'</p><p><strong>🌾 Activity:</strong> '+escapePublished(r.activity_type||'Activity')+'</p><p><strong>📍 Location / Village:</strong> '+escapePublished(r.location||'—')+'</p><p><strong>🌱 Crop / Farm:</strong> '+escapePublished(r.crop||'—')+'</p></div><div class="detail-box"><h3>📝 Activity Description</h3><p>'+escapePublished(r.description||'—')+'</p><h3 style="margin-top:14px">🎓 Learning / Outcome</h3><p>'+escapePublished(r.learning||'—')+'</p></div><div class="detail-box"><h3>📸 Activity Photos</h3><div class="detail-photos">'+(photos||'<p class="muted">No photos attached.</p>')+'</div></div><div class="detail-box"><h3>📄 PDF Report</h3>'+pdf+'</div><div class="detail-box"><h3>✍️ Team Leader Approval</h3>'+sign+'<p style="margin-top:8px;font-weight:700">Team Leader · Team Paiyur</p></div></div>';
+  modal.classList.add('show');document.body.style.overflow='hidden';
+ }catch(e){alert('Could not open the shared report: '+e.message)}
+}
+function closeReport(){document.getElementById('reportModal').classList.remove('show');document.body.style.overflow=''}
+
+renderPublishedReports();
+</script>
