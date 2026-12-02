@@ -1446,7 +1446,7 @@
     "reports_total": 56,
     "reports_with_local_images": 48,
     "images_installed": 212,
-    "reports_added_this_batch": 6,
+    "reports_added_this_batch": 0,
     "reports_without_recovered_images": [
       "2026-11-09",
       "2026-11-07",
