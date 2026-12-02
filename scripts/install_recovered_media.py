@@ -81,16 +81,8 @@ def main() -> None:
         mapped_reports += 1
         mapped_dates.add(date)
 
-    # The repository already contains the Team Leader's standard signature asset.
-    # Point existing signature records at that static file so those do not depend
-    # on Supabase Storage either.
-    signature_asset = ROOT / "team-leader-signature.png"
-    signature_url = f"{PAGES_BASE}/team-leader-signature.png"
-    if signature_asset.is_file():
-        for row in reports:
-            if row.get("tl_signature_url"):
-                row.setdefault("supabase_original_tl_signature_url", row["tl_signature_url"])
-                row["tl_signature_url"] = signature_url
+    # Preserve original per-report signatures; the uploaded WhatsApp archive
+    # does not provide validated signature image files.
 
     # Copy validated media into the website's published media directory.
     src_media = WORK / "media"
