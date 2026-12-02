@@ -27,7 +27,7 @@ let attendanceLiveAvailable=false;
 
 function login(){const username=$('u').value.trim();const password=$('p').value.trim();if(username===USER&&password===PASS){try{sessionStorage.setItem('raweLeader','1')}catch(e){}show()}else $('lm').innerHTML='<div class="msg err">Invalid username or password. Use the authorized Team Leader credentials.</div>'}
 function logout(){sessionStorage.removeItem('raweLeader');location.reload()}
-function show(){$('login').classList.add('hidden');$('portal').classList.remove('hidden');$('date').value=new Date().toISOString().slice(0,10);$('attDate').value=new Date().toISOString().slice(0,10);renderAtt();loadAtt();renderReports()}
+function show(){$('login').classList.add('hidden');$('portal').classList.remove('hidden');$('date').value=new Date(Date.now()+330*60*1000).toISOString().slice(0,10);$('attDate').value=new Date(Date.now()+330*60*1000).toISOString().slice(0,10);renderAtt();loadAtt();renderReports()}
 function esc(s){return String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]))}
 
 function renderAtt(){$('attList').innerHTML=ATT_STUDENTS.map((n,i)=>{const v=attState[n]||'';return '<div class="att-row"><span class="att-name">'+String(i+1).padStart(2,'0')+'. '+esc(n)+'</span><div class="att-buttons"><button class="att-btn ap '+(v==='Present'?'on':'')+'" onclick="setAtt('+i+',\'Present\')">🟢 Present</button><button class="att-btn aa '+(v==='Absent'?'on':'')+'" onclick="setAtt('+i+',\'Absent\')">🔴 Absent</button></div></div>'}).join('')}
