@@ -2,6 +2,138 @@
   "updated_at": "2026-11-30",
   "reports": [
     {
+      "id": 61,
+      "activity_date": "2026-11-26",
+      "activity_type": "INDUSTRIAL TIE-UP & RICE/OIL MILL VISIT",
+      "location": "TKC Coir Industries, Kariamangalam and Jayabal Modern Rice and Oil Mills",
+      "crop": "Coir, rice and oil processing",
+      "description": "1. Completed the industrial tie-up with TKC Coir Industries, Kariamangalam.\n\n2. Visited Jayabal Modern Rice and Oil Mills.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-26T21:59:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-26/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-26/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-26/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-26/04.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-26/05.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-26/06.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 60,
+      "activity_date": "2026-11-25",
+      "activity_type": "CUT FLOWER CENTRE & FLOWER MARKET VISIT",
+      "location": "Centre of Excellence for Cut Flowers, Thally and flower market, Hosur",
+      "crop": "Cut flowers",
+      "description": "1. Visited the Centre of Excellence for Cut Flowers, Thally.\n\n2. Visited the flower market at Hosur.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-25T22:51:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/04.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/05.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/06.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/07.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/08.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/09.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-25/10.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 59,
+      "activity_date": "2026-11-24",
+      "activity_type": "COCONUT ROOT FEEDING DEMONSTRATION",
+      "location": "Coconut field (village not specified in the WhatsApp report)",
+      "crop": "Coconut",
+      "description": "1. Conducted a demonstration on root feeding in coconut.\n\n2. Explained intercropping in coconut and the leaf colour chart.\n\n3. Carried out lime painting in coconut.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-25T22:50:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/04.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/05.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/06.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-24/07.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 58,
+      "activity_date": "2026-11-23",
+      "activity_type": "E-NAM AWARENESS & MUSHROOM SPAWN INOCULATION",
+      "location": "RRS, Paiyur and village area",
+      "crop": "Milky mushroom",
+      "description": "1. Explained about e-NAM.\n\n2. Carried out mushroom spawn inoculation at RRS, Paiyur.\n\n3. Collected village inventory details.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-25T22:49:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-23/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-23/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-23/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-23/04.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 57,
+      "activity_date": "2026-11-22",
+      "activity_type": "MILK CHILLING CENTRE VISIT & FARMER AWARENESS",
+      "location": "Paiyur",
+      "crop": "",
+      "description": "1. Visited the Milk Chilling Centre at Paiyur and learned about the milk collection, testing, chilling and storage processes.\n\n2. Explained the preparation and application of Neem Seed Kernel Extract (NSKE) to farmers for effective pest management.\n\n3. Created awareness among farmers about the Uzhavan Seyali mobile application and its various agricultural services.\n\n4. Explained the preparation procedure and agricultural uses of Amirthakaraisal, including its application methods and benefits for crop growth.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-22T21:37:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-22/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-22/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-22/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-22/04.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-22/05.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 56,
+      "activity_date": "2026-11-21",
+      "activity_type": "FARMER AWARENESS & MUSHROOM CULTIVATION",
+      "location": "Paiyur",
+      "crop": "Unripe papaya, green manure and milky mushroom",
+      "description": "1. Conducted a demonstration on the use of unripe papaya fruits as a natural method of rodent management.\n\n2. Explained various low-cost technologies to farmers to reduce production costs and increase farm profitability.\n\n3. Educated farmers about the importance of growing green manure crops and applying green leaf manure to improve soil fertility.\n\n4. Performed casing in milky mushroom cultivation at RRS, Paiyur.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-21T21:57:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-21/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-21/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-21/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-21/04.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
       "id": 55,
       "activity_date": "2026-11-20",
       "activity_type": "MUSHROOM TRAINING 🍄",
@@ -1311,9 +1443,10 @@
   ],
   "media_migration": {
     "status": "completed_from_user_provided_whatsapp_export",
-    "reports_total": 50,
-    "reports_with_local_images": 42,
-    "images_installed": 176,
+    "reports_total": 56,
+    "reports_with_local_images": 48,
+    "images_installed": 212,
+    "reports_added_this_batch": 6,
     "reports_without_recovered_images": [
       "2026-11-09",
       "2026-11-07",
