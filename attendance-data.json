@@ -3590,7 +3590,65 @@
           "status": "Present"
         }
       ]
+    },
+    {
+      "attendance_date": "2026-12-03",
+      "location": "Team Paiyur",
+      "students": [
+        {
+          "name": "Dinesh M",
+          "status": "Present"
+        },
+        {
+          "name": "Gokul Raj R",
+          "status": "Present"
+        },
+        {
+          "name": "GokulaBalaji R",
+          "status": "Present"
+        },
+        {
+          "name": "GopiBalaji M",
+          "status": "Present"
+        },
+        {
+          "name": "Gowsikan P",
+          "status": "Present"
+        },
+        {
+          "name": "Jana P",
+          "status": "Present"
+        },
+        {
+          "name": "Jayasurya J",
+          "status": "Present"
+        },
+        {
+          "name": "Joshan P",
+          "status": "Present"
+        },
+        {
+          "name": "Jothishkumar K",
+          "status": "Present"
+        },
+        {
+          "name": "Kishor S",
+          "status": "Present"
+        },
+        {
+          "name": "Kowshik S",
+          "status": "Present"
+        },
+        {
+          "name": "Akshaya K",
+          "status": "Present"
+        },
+        {
+          "name": "Swapanjit Behera",
+          "status": "Present"
+        }
+      ]
     }
   ],
-  "updated_note": "Attendance for 2026-11-22 through 2026-12-02 added after Team Leader confirmation; all 13 students marked Present."
+  "updated_note": "3 December 2026 attendance added after Team Leader confirmation; all 13 students marked Present."
 }
