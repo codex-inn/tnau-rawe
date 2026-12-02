@@ -59,11 +59,7 @@ async function loadDate(){
  try{
   const archived=await getArchivedRecord(date);
   if(archived){
-   const dateText=archived.exportedAt?new Date(archived.exportedAt).toLocaleString('en-IN',{dateStyle:'medium',timeStyle:'short'}):'';
-   const detail=liveError
-    ?'<div class="msg" style="background:#fff7e6;color:#7a4b00">Live Supabase attendance is temporarily unavailable due to a service quota restriction. Showing the archived read-only copy'+(dateText?' exported '+esc(dateText):'')+'.</div>'
-    :'<div class="msg" style="background:#eef7ff;color:#174a72">Showing the archived read-only attendance copy'+(dateText?' exported '+esc(dateText):'')+'.</div>';
-   showRecord(archived.record,detail);
+   showRecord(archived.record,'');
    return;
   }
   renderEmpty(liveError
