@@ -63,16 +63,17 @@ async function getDailyReportsFallback(){if(cachedDailyReports)return cachedDail
 async function load(){
  if(!id){document.getElementById('content').innerHTML='<div class="error">Report ID is missing.</div>';return}
  try{
-  const r=await fetch(SUPABASE_URL+'/rest/v1/rawe_activities?id=eq.'+encodeURIComponent(id)+'&select=*',{headers:HEADERS});
-  if(!r.ok)throw new Error(await r.text());const rows=await r.json();if(!rows.length)throw new Error('Report not found');
-  const x=rows[0];currentPdf=x.pdf_url||'';
+  const rowId=id.startsWith('legacy-')?id:'legacy-'+id;
+  const r=await fetch('https://cloud.appwrite.io/v1/tablesdb/rawe-daily-activities/tables/activity_reports/rows/'+encodeURIComponent(rowId),{headers:{'X-Appwrite-Project':'6b1047b40017a43beed2'}});
+  if(!r.ok)throw new Error('Appwrite report request failed ('+r.status+').');
+  const row=await r.json();const x=row.data||row;currentPdf=x.pdf_url||'';
   if(currentPdf){document.getElementById('pdfView').style.display='inline-flex';document.getElementById('pdfDownload').style.display='inline-flex'}
   const photos=Array.isArray(x.image_urls)?x.image_urls:[];
   const photoHtml=photos.length?photos.map(u=>'<img src="'+esc(u)+'" alt="Activity photo" onclick="openPhoto(this.src)">').join(''):'<p>No activity photos attached.</p>';
   const sign=x.tl_signature_url?'<img class="signature" src="'+esc(x.tl_signature_url)+'" alt="Team Leader Signature">':'<p>TL signature not attached.</p>';
   const pdfHtml=currentPdf?'<div class="pdfbox"><iframe src="'+esc(currentPdf)+'" title="PDF report"></iframe></div>':'<p>No PDF report attached.</p>';
   document.getElementById('content').innerHTML='<article class="sheet"><div class="title"><h2>🌾 Daily RAWE Activity Report</h2><p>Team Paiyur · TNAU RAWE Programme 2026</p></div><div class="info"><div class="box"><h3>📅 Date</h3><p>'+esc(x.activity_date)+'</p></div><div class="box"><h3>🌾 Activity Type</h3><p>'+esc(x.activity_type||'Activity')+'</p></div><div class="box"><h3>📍 Location / Village</h3><p>'+esc(x.location||'—')+'</p></div><div class="box"><h3>🌱 Crop / Farm</h3><p>'+esc(x.crop||'—')+'</p></div></div><div class="box"><h3>📝 Activity Description</h3><p>'+esc(x.description||'—')+'</p></div><div class="box"><h3>🎓 Learning / Outcome</h3><p>'+esc(x.learning||'—')+'</p></div><div class="box"><h3>📸 Activity Photos</h3><div class="photos">'+photoHtml+'</div></div><div class="box"><h3>📄 PDF Report</h3>'+pdfHtml+'</div><div class="box"><h3>✍️ Team Leader Approval</h3>'+sign+'<p><strong>Team Leader · Team Paiyur</strong></p></div></article>';
- }catch(e){document.getElementById('content').innerHTML='<div class="error">Could not load this report.<br><br>'+esc(e.message)+'</div>'}
+ }catch(e){document.getElementById('content').innerHTML='<div class="error">Could not load this report from Appwrite.<br><br>'+esc(e.message)+'</div>'}
 }
 load();
 </script>
