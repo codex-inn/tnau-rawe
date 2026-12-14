@@ -1,6 +1,160 @@
 {
-  "updated_at": "2026-11-30",
+  "updated_at": "2026-12-10",
   "reports": [
+    {
+      "id": 68,
+      "activity_date": "2026-12-10",
+      "activity_type": "COMMERCIAL TISSUE CULTURE LABORATORY VISIT",
+      "location": "Dhanam Commercial Tissue Culture Lab, Kaveripattinam",
+      "crop": "Plant tissue culture",
+      "description": "Visited Dhanam Commercial Tissue Culture Laboratory at Kaveripattinam.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-12-10T22:42:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-10/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-10/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-10/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-10/04.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 67,
+      "activity_date": "2026-12-09",
+      "activity_type": "SCHOOL AWARENESS PROGRAMME",
+      "location": "Government Higher Secondary School, Keelpaiyur",
+      "crop": "",
+      "description": "Conducted an awareness programme at Government Higher Secondary School, Keelpaiyur, focusing on tree planting, terrace gardening and reducing excessive mobile phone usage. The programme highlighted environmental conservation, growing plants at home and minimizing screen time to promote a healthy lifestyle.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-12-09T22:44:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-09/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-09/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-09/03.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 66,
+      "activity_date": "2026-12-08",
+      "activity_type": "AGRICULTURAL RADIO PROGRAMME – AKASHVANI",
+      "location": "All India Radio (Akashvani), Dharmapuri – 102.5 MHz FM",
+      "crop": "",
+      "description": "Visited All India Radio (Akashvani), Dharmapuri – 102.5 MHz FM, where all team members actively participated in an agricultural radio programme.\n\nWe shared information on agriculture, modern farming practices and practical technologies that farmers can adopt to improve productivity and profitability.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-12-08T22:48:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/04.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/05.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/06.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/07.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/08.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/09.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/10.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/11.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/12.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/13.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/14.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/15.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/16.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/17.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/18.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/19.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-08/20.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 65,
+      "activity_date": "2026-12-07",
+      "activity_type": "NGO ATTACHMENT – HUMAN DEVELOPMENT TRUST",
+      "location": "Human Development Trust, Kaveripattinam",
+      "crop": "",
+      "description": "Completed our NGO Attachment with Human Development Trust, Kaveripattinam.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-12-07T21:47:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-07/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-07/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-07/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-07/04.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 64,
+      "activity_date": "2026-12-04",
+      "activity_type": "ADA ATTACHMENT (1–4 DECEMBER)",
+      "location": "Office of the Assistant Director of Agriculture, Kaveripattinam",
+      "crop": "",
+      "description": "Completed our ADA Attachment with the Assistant Director of Agriculture, Kaveripattinam, from 1 December to 4 December 2026.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-12-04T22:53:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-12-04/01.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 63,
+      "activity_date": "2026-11-30",
+      "activity_type": "FPO ATTACHMENT & MANGO GERMPLASM ORCHARD VISIT",
+      "location": "Srimathi Farmer Producer Company, Nadupaiyur and RRS, Paiyur",
+      "crop": "Mango",
+      "description": "1. Completed our FPO Attachment with Srimathi Farmer Producer Company, Nadupaiyur.\n\n2. Visited the Mango Germplasm Orchard at RRS, Paiyur.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-30T21:59:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-30/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-30/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-30/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-30/04.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-30/05.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-30/06.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
+    {
+      "id": 62,
+      "activity_date": "2026-11-27",
+      "activity_type": "INDUSTRIAL TIE-UP – PONNI AGRO INDUSTRIES",
+      "location": "Ponni Agro Industries Pvt. Ltd., Sappanipatti",
+      "crop": "",
+      "description": "Completed our industrial tie-up with Ponni Agro Industries Pvt. Ltd., Sappanipatti.",
+      "learning": "",
+      "pdf_url": null,
+      "pdf_name": null,
+      "tl_signature_url": null,
+      "created_at": "2026-11-27T23:24:00+05:30",
+      "image_urls": [
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-27/01.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-27/02.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-27/03.webp",
+        "https://codex-inn.github.io/tnau-rawe/media/activities/2026-11-27/04.webp"
+      ],
+      "local_media_source": "User-provided Paiyur WhatsApp export"
+    },
     {
       "id": 61,
       "activity_date": "2026-11-26",
@@ -1443,10 +1597,10 @@
   ],
   "media_migration": {
     "status": "completed_from_user_provided_whatsapp_export",
-    "reports_total": 56,
-    "reports_with_local_images": 48,
-    "images_installed": 212,
-    "reports_added_this_batch": 0,
+    "reports_total": 63,
+    "reports_with_local_images": 55,
+    "images_installed": 254,
+    "reports_added_this_batch": 7,
     "reports_without_recovered_images": [
       "2026-11-09",
       "2026-11-07",
