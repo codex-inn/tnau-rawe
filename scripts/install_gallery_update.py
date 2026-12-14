@@ -102,7 +102,7 @@ def main() -> None:
         "photos_count": len(items),
         "items": items
     }
-    DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     shutil.rmtree(WORK, ignore_errors=True)
     BUNDLE.unlink()
