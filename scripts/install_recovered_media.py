@@ -39,7 +39,7 @@ def main() -> None:
                 with archive.open(info) as src, target.open("wb") as dst:
                     shutil.copyfileobj(src, dst)
     except zipfile.BadZipFile:
-        fail("incoming-rawe-media.zip is not a valid ZIP archive.")
+        fail(f"{BUNDLE.name} is not a valid ZIP archive.")
 
     manifest_path = WORK / "media-migration-manifest.json"
     if not manifest_path.is_file():
