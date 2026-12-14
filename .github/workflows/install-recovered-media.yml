@@ -5,7 +5,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "incoming-rawe-media.zip"
+      - "incoming-rawe-media-nov27-dec10.zip"
       - ".github/workflows/install-recovered-media.yml"
       - "scripts/install_recovered_media.py"
 
