@@ -7,7 +7,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
-BUNDLE = ROOT / "incoming-rawe-media-nov27-dec10.zip"
+BUNDLE = ROOT / "rawe-activity-update-nov27-dec10.zip"
 WORK = ROOT / ".incoming-rawe-media"
 DATA = ROOT / "daily-activities-data.json"
 MEDIA = ROOT / "media"
