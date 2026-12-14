@@ -308,6 +308,14 @@ nav a:hover{
     1px solid #edf0ed;
 }
 
+.gallery-date{
+    padding:0 10px 12px;
+    text-align:center;
+    color:#77837b;
+    font-size:12px;
+    font-weight:600;
+}
+
 
 /* =====================================================
    BACK BUTTON
@@ -711,6 +719,9 @@ footer{
 
     </p>
 
+    <p id="gallery-count" class="page-subtitle" aria-live="polite">
+        📸 Explore Team Paiyur memories
+    </p>
 
     <div class="gallery-grid">
 
@@ -847,6 +858,8 @@ footer{
 
     </div>
 
+    <div id="new-gallery-grid" class="gallery-grid" aria-live="polite"></div>
+
 
     <a
         href="index.html"
@@ -890,6 +903,61 @@ footer{
 
 </footer>
 
+
+<script>
+(async function loadCuratedRaveGallery() {
+    const grid = document.getElementById("new-gallery-grid");
+    const count = document.getElementById("gallery-count");
+    if (!grid || !count) return;
+
+    try {
+        const response = await fetch("gallery-data.json", { cache: "no-cache" });
+        if (!response.ok) throw new Error("Gallery data is not available yet.");
+        const data = await response.json();
+        const items = Array.isArray(data.items) ? data.items : [];
+
+        const make = (tag, className, text) => {
+            const el = document.createElement(tag);
+            if (className) el.className = className;
+            if (text !== undefined) el.textContent = text;
+            return el;
+        };
+
+        items.forEach((item) => {
+            if (!item || typeof item.src !== "string" || typeof item.caption !== "string") return;
+            const card = make("div", "gallery-card");
+            const link = make("a");
+            link.href = item.src;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+            const image = make("img");
+            image.src = item.src;
+            image.alt = item.alt || item.caption;
+            image.loading = "lazy";
+            image.decoding = "async";
+            link.appendChild(image);
+            card.appendChild(link);
+
+            const caption = make("div", "gallery-caption", item.caption);
+            if (item.date) {
+                const date = make("div", "gallery-date", new Date(item.date + "T00:00:00").toLocaleDateString("en-IN", {
+                    day: "2-digit", month: "short", year: "numeric"
+                }));
+                card.appendChild(caption);
+                card.appendChild(date);
+            } else {
+                card.appendChild(caption);
+            }
+            grid.appendChild(card);
+        });
+
+        count.textContent = "📸 " + items.length + " new RAWE moments · Captured across Team Paiyur activities";
+    } catch (error) {
+        count.textContent = "📸 Field activities · Farmer interaction · Agricultural learning · Team Paiyur";
+        console.warn("Curated gallery is not available yet:", error);
+    }
+})();
+</script>
 
 </body>
 
