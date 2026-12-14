@@ -108,6 +108,8 @@ def main() -> None:
 
     # Keep the public archive newest-first, matching the existing page layout.
     reports.sort(key=lambda row: str(row.get("activity_date") or ""), reverse=True)
+    if reports:
+        payload["updated_at"] = max(str(row.get("activity_date") or "") for row in reports)
 
     # Copy validated media into the website's published media directory.
     # Preserve original per-report signatures; the uploaded WhatsApp archive
