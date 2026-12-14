@@ -19,7 +19,7 @@ def fail(message: str) -> None:
 
 def main() -> None:
     if not BUNDLE.is_file():
-        fail("incoming-rawe-media.zip is missing from the repository root.")
+        fail(f"{BUNDLE.name} is missing from the repository root.")
     if not DATA.is_file():
         fail("daily-activities-data.json is missing.")
     if WORK.exists():
