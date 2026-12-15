@@ -39,7 +39,7 @@ async function loadAtt(){
  if(!d)return;
  attState={};
  attendanceLiveAvailable=false;
- $('saveAttBtn').disabled=true;
+ 
  $('attMsg').innerHTML='<div class="msg">Checking attendance...</div>';
  try{
   const r=await fetch(SUPABASE_URL+'/rest/v1/rawe_attendance?attendance_date=eq.'+encodeURIComponent(d)+'&select=*&order=created_at.desc&limit=1',{headers});
@@ -50,10 +50,10 @@ async function loadAtt(){
   if(rows[0]){
    const data=Array.isArray(rows[0].students)?rows[0].students:[];
    data.forEach(x=>attState[x.name]=x.status);
-   $('saveAttBtn').disabled=true;
+   
    $('attMsg').innerHTML='<div class="msg ok">Attendance already submitted for this date and is locked.</div>';
   }else{
-   $('saveAttBtn').disabled=false;
+   
    $('attMsg').innerHTML='<div class="msg ok">No attendance submitted for this date. Live attendance service is available.</div>';
   }
   renderAtt();
@@ -72,12 +72,12 @@ async function loadAtt(){
   }catch(archiveError){
    $('attMsg').innerHTML='<div class="msg err">Live attendance is unavailable and the archived attendance could not be loaded: '+esc(archiveError.message)+'</div>';
   }
-  $('saveAttBtn').disabled=true;
+  
   renderAtt();
  }
 }
 
-async function saveAtt(){$('attMsg').innerHTML='<div class="msg ok">🔒 Attendance period closed. The final date is 15 December 2026. Changes are disabled.</div>';return}
+async function saveAtt(){$('attMsg').innerHTML='<div class="msg ok">🔒 Attendance is permanently closed. The final date is 15 December 2026.</div>';return}
 
 function preview(){$('pv').innerHTML='';[...$('imgs').files].forEach(f=>{const r=new FileReader();r.onload=e=>$('pv').innerHTML+='<img src="'+e.target.result+'">';r.readAsDataURL(f)})}
 async function upload(file,folder){const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'_');const path=folder+'/'+Date.now()+'_'+Math.random().toString(36).slice(2)+'_'+safe;const r=await fetch(SUPABASE_URL+'/storage/v1/object/'+BUCKET+'/'+path,{method:'POST',headers:{...headers,'Content-Type':file.type||'application/octet-stream','x-upsert':'false'},body:file});if(!r.ok)throw new Error(await r.text());return SUPABASE_URL+'/storage/v1/object/public/'+BUCKET+'/'+path}
