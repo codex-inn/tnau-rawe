@@ -48,25 +48,27 @@ def main() -> None:
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     entries = manifest.get("entries")
     if not isinstance(entries, list) or not entries:
-        fail("The gallery manifest has no photo entries.")
-    if manifest.get("photos_count") != len(entries):
-        fail("The gallery manifest photo count does not match its entries.")
+        fail("The gallery manifest has no media entries.")
+    if manifest.get("total_media") != len(entries):
+        fail("The gallery manifest media count does not match its entries.")
 
     prepared = []
     seen = set()
     for item in entries:
         if not isinstance(item, dict):
-            fail("Invalid photo entry in gallery manifest.")
+            fail("Invalid media entry in gallery manifest.")
         filename = item.get("filename", "")
         name = PurePosixPath(filename)
-        if name.name != filename or name.suffix.lower() != ".webp" or filename in seen:
-            fail(f"Unsafe or duplicate gallery filename: {filename}")
+        media_type = item.get("media_type", "image")
+        expected_ext = ".webp" if media_type == "image" else ".mp4" if media_type == "video" else None
+        if name.name != filename or expected_ext is None or name.suffix.lower() != expected_ext or filename in seen:
+            fail(f"Unsafe or invalid gallery media filename: {filename}")
         seen.add(filename)
-        staged = WORK / "photos" / filename
+        staged = WORK / "media" / filename
         if not staged.is_file() or staged.stat().st_size == 0:
-            fail(f"Missing or empty gallery photo: photos/{filename}")
-        if staged.stat().st_size > 8 * 1024 * 1024:
-            fail(f"Gallery photo is unexpectedly large: {filename}")
+            fail(f"Missing or empty gallery media file: media/{filename}")
+        if staged.stat().st_size > 30 * 1024 * 1024:
+            fail(f"Gallery media file is unexpectedly large: {filename}")
         caption = str(item.get("caption") or "").strip()
         date = str(item.get("date") or "").strip()
         if not caption:
@@ -74,6 +76,7 @@ def main() -> None:
         prepared.append({
             "id": str(item.get("id") or filename),
             "src": f"{BASE}/{filename}",
+            "media_type": media_type,
             "caption": caption,
             "alt": str(item.get("alt") or caption),
             "date": date,
@@ -81,8 +84,8 @@ def main() -> None:
         })
 
     MEDIA.mkdir(parents=True, exist_ok=True)
-    for item, source in zip(prepared, entries):
-        shutil.copy2(WORK / "photos" / source["filename"], MEDIA / source["filename"])
+    for source in entries:
+        shutil.copy2(WORK / "media" / source["filename"], MEDIA / source["filename"])
 
     existing = {"items": []}
     if DATA.is_file():
@@ -99,7 +102,9 @@ def main() -> None:
     payload = {
         "title": manifest.get("title", "RAWE Programme 2026 · Team Paiyur"),
         "updated_at": datetime.now(timezone.utc).isoformat(),
-        "photos_count": len(items),
+        "photos_count": sum(1 for item in items if item.get("media_type", "image") == "image"),
+        "videos_count": sum(1 for item in items if item.get("media_type") == "video"),
+        "photos_and_videos_count": len(items),
         "items": items
     }
     DATA.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -108,7 +113,9 @@ def main() -> None:
     BUNDLE.unlink()
     print(json.dumps({
         "status": "success",
-        "new_photos_installed": len(prepared),
+        "new_media_installed": len(prepared),
+        "new_photos_installed": sum(1 for item in prepared if item["media_type"] == "image"),
+        "new_videos_installed": sum(1 for item in prepared if item["media_type"] == "video"),
         "gallery_total": len(items),
         "dates": sorted({x["date"] for x in prepared if x.get("date")})
     }, ensure_ascii=False, indent=2))
